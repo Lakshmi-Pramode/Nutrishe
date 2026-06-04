@@ -28,7 +28,11 @@ exports.register = async (req, res) => {
         name: user.name, 
         email: user.email,
         nutrition: user.nutrition, // This ensures the 1485 kcal shows up
-        ironStatus: user.ironStatus 
+        ironStatus: user.ironStatus,
+        age: user.age,
+        city: user.city,
+        lifestyle: user.lifestyle,
+        focus: user.focus
       } 
     });
   } catch (err) { 
@@ -60,7 +64,11 @@ exports.login = async (req, res) => {
         name: user.name, 
         email: user.email,
         nutrition: user.nutrition,
-        ironStatus: user.ironStatus 
+        ironStatus: user.ironStatus,
+        age: user.age,
+        city: user.city,
+        lifestyle: user.lifestyle,
+        focus: user.focus
       } 
     });
   } catch (err) { 
@@ -77,5 +85,23 @@ exports.getProfile = async (req, res) => {
     res.json(user);
   } catch (err) { 
     res.status(500).send("Server Error fetching profile"); 
+  }
+};
+
+// Update Profile
+exports.updateProfile = async (req, res) => {
+  const { age, city, lifestyle, focus } = req.body;
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { $set: { age, city, lifestyle, focus } },
+      { new: true }
+    ).select('-password');
+    
+    if (!user) return res.status(404).json({ msg: "User not found" });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Server Error updating profile");
   }
 };

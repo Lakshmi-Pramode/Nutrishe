@@ -1,19 +1,27 @@
 import React, { useState } from 'react';
 import { Edit2, Check, MapPin, Briefcase, Target, Heart } from 'lucide-react';
+import axios from 'axios';
 
-const Profile = ({ user }) => {
+const Profile = ({ user, onLogout }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState({
-    age: 28,
-    city: 'San Francisco',
-    lifestyle: 'Working Professional',
-    focus: 'Energy & Iron Boost'
+    age: user?.age || 28,
+    city: user?.city || 'San Francisco',
+    lifestyle: user?.lifestyle || 'Working Professional',
+    focus: user?.focus || 'Energy & Iron Boost'
   });
 
-  const handleSave = () => {
+  const handleSave = async () => {
     setIsEditing(false);
-    // In a real app, you would call axios.put() here to update the Backend
-    console.log("Profile Updated:", profile);
+    try {
+      const token = localStorage.getItem('token');
+      await axios.put('http://localhost:5000/api/users/me', profile, {
+        headers: { 'x-auth-token': token }
+      });
+      console.log("Profile Updated");
+    } catch (err) {
+      console.error("Failed to update profile", err);
+    }
   };
 
   return (
@@ -115,7 +123,7 @@ const Profile = ({ user }) => {
           </div>
         </section>
 
-        <button className="w-full py-4 bg-gray-800 text-white rounded-2xl font-bold shadow-lg shadow-gray-200 active:scale-95 transition-transform">
+        <button onClick={onLogout} className="w-full py-4 bg-gray-800 text-white rounded-2xl font-bold shadow-lg shadow-gray-200 active:scale-95 transition-transform">
           Logout
         </button>
       </div>

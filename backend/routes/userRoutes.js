@@ -6,5 +6,6 @@ const auth = require('../middleware/auth'); // Optional: Add middleware to prote
 router.post('/register', userController.register);
 router.post('/login', userController.login);
 router.get('/me', auth, userController.getProfile);
+router.put('/me', auth, userController.updateProfile);
 
 module.exports = router;

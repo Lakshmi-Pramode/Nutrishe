@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import LandingPage from './components/LandingPage';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
@@ -13,11 +14,36 @@ function App() {
   const [view, setView] = useState('landing'); 
   const [activeTab, setActiveTab] = useState('home');
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+      if (token) {
+        try {
+          const res = await axios.get('http://localhost:5000/api/users/me', {
+            headers: { 'x-auth-token': token }
+          });
+          setUser(res.data);
+          setView('app');
+        } catch (err) {
+          console.error("Token verification failed", err);
+          localStorage.removeItem('token');
+        }
+      }
+      setIsLoading(false);
+    };
+    checkUser();
+  }, []);
 
   const handleAuthSuccess = (userData) => {
     setUser(userData);
     setView('app');
   };
+
+  if (isLoading) {
+    return <div className="min-h-screen bg-[#FDF2F8] flex items-center justify-center font-bold text-pink-400">Loading...</div>;
+  }
 
   // 1. Landing View
   if (view === 'landing') {

@@ -18,13 +18,13 @@ const Dashboard = ({ user }) => {
           <div className="w-32 h-32 rounded-full border-[12px] border-pink-50 border-t-pink-400 flex items-center justify-center">
             <div className="text-center font-bold">
                <p className="text-[10px] text-gray-400 uppercase">Protein</p>
-               <p>{user.nutrition.protein.current}g</p>
+               <p>{user?.nutrition?.protein?.current || 0}g</p>
             </div>
           </div>
           <div className="text-sm font-bold text-gray-500 space-y-2">
-            <p>Protein: {user.nutrition.protein.current}g</p>
-            <p>Carbs: {user.nutrition.carbs.current}g</p>
-            <p>Fats: {user.nutrition.fats.current}g</p>
+            <p>Protein: {user?.nutrition?.protein?.current || 0}g</p>
+            <p>Carbs: {user?.nutrition?.carbs?.current || 0}g</p>
+            <p>Fats: {user?.nutrition?.fats?.current || 0}g</p>
           </div>
         </div>
       </div>

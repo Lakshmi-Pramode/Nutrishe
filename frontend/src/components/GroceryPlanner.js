@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { Camera } from 'lucide-react';
 
-const GroceryPlanner = () => {
+const GroceryPlanner = ({ onUploadClick }) => {
   const [items, setItems] = useState([
     { id: 1, name: 'Chicken breast', qty: '1 kg', price: 12, checked: false },
     { id: 2, name: 'Eggs', qty: '1 dozen', price: 4, checked: false },
@@ -18,9 +19,17 @@ const GroceryPlanner = () => {
 
   return (
     <div className="p-6 pb-24">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Grocery Planner</h1>
-        <p className="text-gray-400 text-sm">Your shopping list based on weekly meal plan</p>
+      <header className="mb-6 flex justify-between items-start">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Grocery Planner</h1>
+          <p className="text-gray-400 text-sm">Your shopping list based on weekly meal plan</p>
+        </div>
+        <button 
+          onClick={onUploadClick}
+          className="bg-pink-100 p-3 rounded-full text-pink-500 shadow-sm active:scale-95 transition-transform"
+        >
+          <Camera size={24} />
+        </button>
       </header>
 
       {/* Budget Summary Card */}
